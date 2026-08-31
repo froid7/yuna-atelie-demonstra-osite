@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuna — Ateliê Bruna Nascimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #D4A0A0;
+    --rose-deep: #B87878;
+    --blush: #F2E0DC;
+    --cream: #FAF6F2;
+    --sand: #E8DDD4;
+    --ink: #3D2E2E;
+    --ink-soft: #6B5555;
+    --gold: #C9A96E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(250, 246, 242, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(212, 160, 160, 0.15);
+    transition: padding 0.4s ease;
+  }
+
+  nav.scrolled { padding: 0.8rem 3rem; }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--rose-deep);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--rose-deep);
+    transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .nav-links a:hover { color: var(--rose-deep); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .nav-toggle span {
+    width: 24px; height: 1.5px;
+    background: var(--ink);
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--cream) 0%, var(--blush) 50%, var(--sand) 100%);
+  }
+
+  .hero-bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: float 12s ease-in-out infinite;
+  }
+
+  .hero-bg-shape:nth-child(1) {
+    width: 500px; height: 500px;
+    background: var(--rose);
+    top: -10%; right: -5%;
+    animation-delay: 0s;
+  }
+
+  .hero-bg-shape:nth-child(2) {
+    width: 350px; height: 350px;
+    background: var(--gold);
+    bottom: -5%; left: -5%;
+    animation-delay: -4s;
+  }
+
+  .hero-bg-shape:nth-child(3) {
+    width: 200px; height: 200px;
+    background: var(--blush);
+    top: 40%; left: 30%;
+    animation-delay: -8s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.05); }
+    66% { transform: translate(-20px, 15px) scale(0.95); }
+  }
+
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose-deep);
+  }
+
+  .hero-sub {
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    max-width: 400px;
+    margin: 0 auto 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.5rem;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    border-radius: 50px;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .hero-cta:hover {
+    background: var(--rose-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(184, 120, 120, 0.3);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s forwards;
+  }
+
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: var(--rose);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 3rem; }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-desc {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    max-width: 500px;
+    line-height: 1.8;
+  }
+
+  /* ── ABOUT ─ */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 3/4;
+    border-radius: 200px 200px 20px 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--blush), var(--sand));
+  }
+
+  .about-visual-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    font-weight: 300;
+    color: var(--rose);
+    opacity: 0.5;
+  }
+
+  .about-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(212, 160, 160, 0.3);
+    border-radius: inherit;
+  }
+
+  .about-text .section-desc {
+    margin-bottom: 2rem;
+  }
+
+  .about-values {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .about-value {
+    text-align: center;
+  }
+
+  .about-value-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--rose-deep);
+  }
+
+  .about-value-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 0.25rem;
+  }
+
+  /* ── COLLECTION ── */
+  .collection {
+    background: var(--blush);
+    position: relative;
+  }
+
+  .collection-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+
+  .collection-header .section-desc {
+    margin: 0 auto;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--cream);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(61, 46, 46, 0.08);
+  }
+
+  .product-img {
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--sand), var(--blush));
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-img-icon {
+    font-size: 3rem;
+    opacity: 0.3;
+    transition: all 0.5s;
+  }
+
+  .product-card:hover .product-img-icon {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+
+  .product-tag {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    padding: 0.3rem 0.8rem;
+    background: var(--rose-deep);
+    color: white;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-radius: 20px;
+  }
+
+  .product-info {
+    padding: 1.5rem;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .product-desc {
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+  }
+
+  .product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--rose-deep);
+  }
+
+  .product-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--rose);
+    background: transparent;
+    color: var(--rose-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1rem;
+  }
+
+  .product-btn:hover {
+    background: var(--rose-deep);
+    color: white;
+    border-color: var(--rose-deep);
+  }
+
+  /* ── FEATURES ── */
+  .features {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .features-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .feature-card {
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(212, 160, 160, 0.2);
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.4s;
+    background: transparent;
+  }
+
+  .feature-card:hover {
+    background: white;
+    border-color: var(--rose);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(212, 160, 160, 0.12);
+  }
+
+  .feature-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--blush);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.4rem;
+  }
+
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .feature-text {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: linear-gradient(160deg, var(--ink) 0%, #5A3E3E 100%);
+    color: var(--cream);
+    text-align: center;
+  }
+
+  .testimonials .section-label { color: var(--rose); }
+  .testimonials .section-title { color: var(--cream); }
+
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 300;
+    font-style: italic;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+    color: rgba(250, 246, 242, 0.9);
+  }
+
+  .testimonial-author {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+
+  .testimonial-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .testimonial-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(250, 246, 242, 0.2);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+  }
+
+  .testimonial-dot.active {
+    background: var(--rose);
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: var(--blush);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+    filter: blur(60px);
+  }
+
+  .cta-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-title em {
+    font-style: italic;
+    color: var(--rose-deep);
+  }
+
+  .cta-desc {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    max-width: 450px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+
+  .cta-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.1rem 3rem;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 50px;
+    transition: all 0.4s;
+    font-weight: 500;
+  }
+
+  .cta-whatsapp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(37, 211, 102, 0.3);
+  }
+
+  .cta-whatsapp svg {
+    width: 20px; height: 20px;
+    fill: white;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(250, 246, 242, 0.6);
+    padding: 4rem 3rem 2rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .footer-brand span {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  .footer-tagline {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    max-width: 300px;
+  }
+
+  .footer-heading {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-links a {
+    color: rgba(250, 246, 242, 0.5);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(250, 246, 242, 0.08);
+    padding-top: 2rem;
+    text-align: center;
+    font-size: 0.7rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 999;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(37, 211, 102, 0.35);
+    transition: all 0.4s;
+    text-decoration: none;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+  }
+
+  .whatsapp-float svg {
+    width: 28px; height: 28px;
+    fill: white;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(37, 211, 102, 0.35); }
+    50% { box-shadow: 0 8px 32px rgba(37, 211, 102, 0.55), 0 0 0 12px rgba(37, 211, 102, 0.08); }
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: rgba(250, 246, 242, 0.97);
+      backdrop-filter: blur(16px);
+      padding: 2rem;
+      gap: 1.5rem;
+      border-bottom: 1px solid rgba(212, 160, 160, 0.15);
+    }
+
+    section { padding: 4rem 1.5rem; }
+
+    .about {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .about-visual { max-height: 400px; }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .products-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title { font-size: 3rem; }
+    .products-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── REDUCED MOTION ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Yuna <span>Ateliê</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#colecao">Coleção</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-shape"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Moda feminina artesanal</p>
+    <h1 class="hero-title">Yuna<br><em>Ateliê</em></h1>
+    <p class="hero-sub">Peças únicas feitas com carinho, pensadas para mulheres que valorizam delicadeza e estilo próprio.</p>
+    <a href="#colecao" class="hero-cta">Ver Coleção ↓</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="sobre">
+  <div class="about">
+    <div class="about-visual reveal">
+      <div class="about-visual-inner">Y</div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-label">Nossa História</p>
+      <h2 class="section-title">Feito à mão,<br>feito com <em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--rose-deep)">alma</em></h2>
+      <p class="section-desc">
+        O Ateliê Bruna Nascimento nasceu do amor pela moda feminina e pelo desejo de criar peças que contam histórias. Cada cropped, cada conjunto e cada vestido é pensado nos mínimos detalhes — do tecido ao acabamento.
+      </p>
+      <p class="section-desc">
+        Acreditamos que se vestir bem é um ato de amor-próprio. Por isso, cada peça da Yuna é feita para realçar a beleza única de quem a veste.
+      </p>
+      <div class="about-values">
+        <div class="about-value">
+          <div class="about-value-num">200+</div>
+          <div class="about-value-label">Clientes felizes</div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-num">100%</div>
+          <div class="about-value-label">Artesanal</div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-num">∞</div>
+          <div class="about-value-label">Carinho</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="colecao" class="collection">
+  <div class="collection-header reveal">
+    <p class="section-label">Coleção</p>
+    <h2 class="section-title">Peças que encantam</h2>
+    <p class="section-desc">Cada peça é criada com atenção aos detalhes, usando tecidos selecionados e acabamentos impecáveis.</p>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card reveal">
+      <div class="product-img" style="background: linear-gradient(135deg, #E8C4C4, #D4A0A0);">
+        <span class="product-img-icon">👚</span>
+        <span class="product-tag">Novo</span>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Cropped Yuna Rosé</h3>
+        <p class="product-desc">Cropped ajustado em malha canelada, decote coração</p>
+        <div class="product-bottom">
+          <span class="product-price">R$ 89,90</span>
+          <button class="product-btn" aria-label="Comprar">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img" style="background: linear-gradient(135deg, #C4D4E8, #A0B4D4);">
+        <span class="product-img-icon">👗</span>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Conjunto Celeste</h3>
+        <p class="product-desc">Top + saia midi em tecido fluido, tom azul sereno</p>
+        <div class="product-bottom">
+          <span class="product-price">R$ 159,90</span>
+          <button class="product-btn" aria-label="Comprar">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img" style="background: linear-gradient(135deg, #D4C4A0, #C4B080);">
+        <span class="product-img-icon">👘</span>
+        <span class="product-tag">Bestseller</span>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Vestido Areia</h3>
+        <p class="product-desc">Vestido longo com fenda lateral, tecido leve e elegante</p>
+        <div class="product-bottom">
+          <span class="product-price">R$ 189,90</span>
+          <button class="product-btn" aria-label="Comprar">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img" style="background: linear-gradient(135deg, #C4E8C4, #A0D4A0);">
+        <span class="product-img-icon"></span>
+        <span class="product-tag">Novo</span>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Conjunto Jardim</h3>
+        <p class="product-desc">Cropped + calça wide leg em linho, verde menta</p>
+        <div class="product-bottom">
+          <span class="product-price">R$ 179,90</span>
+          <button class="product-btn" aria-label="Comprar">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img" style="background: linear-gradient(135deg, #E8D4E8, #D4A0D4);">
+        <span class="product-img-icon">✨</span>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Saia Lilás Dreams</h3>
+        <p class="product-desc">Saia plissada midi com cintura alta, tom lavanda</p>
+        <div class="product-bottom">
+          <span class="product-price">R$ 119,90</span>
+          <button class="product-btn" aria-label="Comprar">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img" style="background: linear-gradient(135deg, #F2E0DC, #D4A0A0);">
+        <span class="product-img-icon"></span>
+        <span class="product-tag">Exclusivo</span>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Blusa Laço Rosa</h3>
+        <p class="product-desc">Blusa com laço frontal em cetim, manga bufante</p>
+        <div class="product-bottom">
+          <span class="product-price">R$ 99,90</span>
+          <button class="product-btn" aria-label="Comprar">→</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="diferenciais">
+  <div class="features">
+    <div class="features-header reveal">
+      <p class="section-label">Por que Yuna?</p>
+      <h2 class="section-title">O que nos torna especiais</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">✂️</div>
+        <h3 class="feature-title">Feito à Mão</h3>
+        <p class="feature-text">Cada peça é cortada e costurada artesanalmente, garantindo acabamento perfeito e atenção a cada detalhe.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"></div>
+        <h3 class="feature-title">Tecidos Selecionados</h3>
+        <p class="feature-text">Usamos apenas tecidos de alta qualidade, confortáveis ao toque e com caimento impecável no corpo.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📦</div>
+        <h3 class="feature-title">Envio para Todo Brasil</h3>
+        <p class="feature-text">Embalagem especial com carinho em cada pedido. Entregamos em todo o território nacional com rastreamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="reveal">
+    <p class="section-label">Depoimentos</p>
+    <h2 class="section-title" style="margin-bottom: 2.5rem;">O que dizem nossas clientes</h2>
+    <div id="testimonialSlider">
+      <p class="testimonial-quote" id="tQuote">"As peças da Yuna são simplesmente perfeitas. O tecido, o caimento, o carinho na embalagem... tudo é feito com amor. Já sou cliente fiel!"</p>
+      <p class="testimonial-author" id="tAuthor">— Marina S., São Paulo</p>
+    </div>
+    <div class="testimonial-dots">
+      <button class="testimonial-dot active" data-index="0" aria-label="Depoimento 1"></button>
+      <button class="testimonial-dot" data-index="1" aria-label="Depoimento 2"></button>
+      <button class="testimonial-dot" data-index="2" aria-label="Depoimento 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contato" class="cta-section">
+  <div class="cta-content reveal">
+    <p class="section-label">Fale Conosco</p>
+    <h2 class="cta-title">Pronta para se<br>encantar com a <em>Yuna</em>?</h2>
+    <p class="cta-desc">Entre em contato pelo WhatsApp e descubra peças feitas especialmente para você. Atendimento personalizado e exclusivo.</p>
+    <a href="https://wa.me/5500000000000?text=Olá!%20Vim%20pelo%20site%20da%20Yuna%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20peças%20🌸" class="cta-whatsapp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Yuna <span>Ateliê</span></div>
+      <p class="footer-tagline">Moda feminina artesanal feita com amor e dedicação. Cada peça conta uma história única.</p>
+    </div>
+    <div>
+      <h4 class="footer-heading">Navegação</h4>
+      <ul class="footer-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#colecao">Coleção</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-heading">Contato</h4>
+      <ul class="footer-links">
+        <li><a href="https://instagram.com/atelie_brunanascimento_c" target="_blank" rel="noopener">@atelie_brunanascimento_c</a></li>
+        <li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="#">Envio para todo Brasil</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Yuna Ateliê — Bruna Nascimento. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5500000000000?text=Olá!%20Vim%20pelo%20site%20da%20Yuna%20🌸" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile menu toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // Close mobile menu on link click
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Testimonial slider
+  const testimonials = [
+    { quote: '"As peças da Yuna são simplesmente perfeitas. O tecido, o caimento, o carinho na embalagem... tudo é feito com amor. Já sou cliente fiel!"', author: '— Marina S., São Paulo' },
+    { quote: '"Comprei o conjunto Celeste e recebi tantos elogios! A qualidade é incrível e o atendimento da Bruna é maravilhoso. Super recomendo!"', author: '— Camila R., Belo Horizonte' },
+    { quote: '"Finalmente encontrei uma loja que entende o que é moda feminina de verdade. Peças delicadas, bem feitas e com preço justo. Amei!"', author: '— Juliana F., Rio de Janeiro' }
+  ];
+
+  let currentTestimonial = 0;
+  const tQuote = document.getElementById('tQuote');
+  const tAuthor = document.getElementById('tAuthor');
+  const dots = document.querySelectorAll('.testimonial-dot');
+
+  function showTestimonial(index) {
+    tQuote.style.opacity = 0;
+    tAuthor.style.opacity = 0;
+    setTimeout(() => {
+      tQuote.textContent = testimonials[index].quote;
+      tAuthor.textContent = testimonials[index].author;
+      tQuote.style.opacity = 1;
+      tAuthor.style.opacity = 1;
+    }, 300);
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    currentTestimonial = index;
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => showTestimonial(parseInt(dot.dataset.index)));
+  });
+
+  setInterval(() => {
+    showTestimonial((currentTestimonial + 1) % testimonials.length);
+  }, 5000);
+
+  // Smooth transition for testimonial text
+  tQuote.style.transition = 'opacity 0.3s';
+  tAuthor.style.transition = 'opacity 0.3s';
+
+  // Product button → WhatsApp
+  document.querySelectorAll('.product-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.closest('.product-card').querySelector('.product-name').textContent;
+      const price = btn.closest('.product-card').querySelector('.product-price').textContent;
+      const msg = encodeURIComponent(`Olá! Tenho interesse na peça "${name}" (${price}). Pode me dar mais informações? 🌸`);
+      window.open(`https://wa.me/5500000000000?text=${msg}`, '_blank');
+    });
+  });
+</script>
+
+</body>
+</html>
